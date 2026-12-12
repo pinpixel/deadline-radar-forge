@@ -1,0 +1,74 @@
+
+# Deadline Radar — Atlassian Forge app (Jira + Rovo agent)
+# NOTE: app.id is assigned by `forge register` on the developer's own account;
+# replace the placeholder below before `forge deploy`. No secrets in this repo.
+modules:
+  jira:globalPage:
+    - key: deadline-radar-page
+      resource: main
+      resolver:
+        function: resolver
+      title: Deadline Radar
+      icon: https://developer.atlassian.com/platform/forge/images/icons/app-icon.svg
+  jira:issuePanel:
+    - key: deadline-radar-panel
+      resource: main
+      resolver:
+        function: resolver
+      title: Deadline Risk
+      icon: https://developer.atlassian.com/platform/forge/images/icons/app-icon.svg
+  rovo:agent:
+    - key: deadline-radar-agent
+      name: Deadline Radar
+      description: Triages Jira deadline risk and tells the team what to unblock, assign, or re-plan first.
+      prompt: |
+        You are Deadline Radar. Call the get-deadline-radar action before answering
+        questions about sprint risk, deadlines, or what to do next. Report the
+        ship-confidence score, the top at-risk issues with their scores, and the
+        single next action per issue. Never invent issue keys or dates; only use
+        action output. If asked "what if we unblock/assign X", call simulate-fixes.
+      conversationStarters:
+        - What will miss this sprint?
+        - What should we unblock first?
+        - Who is overloaded?
+      actions:
+        - get-deadline-radar
+        - simulate-fixes
+  action:
+    - key: get-deadline-radar
+      function: agent-radar-fn
+      name: Get deadline radar
+      description: Returns ship-confidence, risk counts, and top next actions for open Jira issues.
+      inputs:
+        projectKey:
+          title: Project key
+          type: string
+          required: false
+          description: Optional Jira project key, e.g. APP
+    - key: simulate-fixes
+      function: simulate-fn
+      name: Simulate fixes
+      description: What-if simulation (unblock/assign/extend/link doc) without modifying Jira.
+      inputs:
+        projectKey:
+          title: Project key
+          type: string
+          required: false
+  function:
+    - key: resolver
+      handler: index.getRadar
+    - key: agent-radar-fn
+      handler: index.agentRadar
+    - key: simulate-fn
+      handler: index.simulate
+resources:
+  - key: main
+    path: static/hello-world/build
+permissions:
+  scopes:
+    - read:jira-work
+    - read:jira-user
+app:
+  runtime:
+    name: nodejs22.x
+  id: ari:cloud:ecosystem::app/REPLACE-WITH-FORGE-REGISTER-ID

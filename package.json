@@ -1,0 +1,1 @@
+{"name":"deadline-radar-forge","version":"1.0.0","type":"module","private":true,"scripts":{"test":"node --test","demo":"node demo/run.mjs"},"dependencies":{"@forge/api":"^4.0.0"}}
