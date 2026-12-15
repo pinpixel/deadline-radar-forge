@@ -1,21 +1,14 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Deadline Radar — Jira</title></head><body>
-<style>body{font-family:system-ui;background:#0b1220;color:#e6edf3;margin:0;padding:32px}h1{margin:0}.sub{color:#8b98a9}
-.hero{display:flex;gap:24px;align-items:center;background:#121c2e;border:1px solid #24344d;border-radius:16px;padding:24px;margin:20px 0}
-.score{font-size:64px;font-weight:800;color:#f5a623}.card{background:#121c2e;border:1px solid #24344d;border-radius:12px;padding:16px;margin:12px 0}
-.b{padding:2px 10px;border-radius:99px;font-size:12px;font-weight:700}.critical{background:#5b1a1a;color:#ff8a80}.at-risk{background:#5b451a;color:#ffd180}.healthy{background:#1a4d2e;color:#8affb0}
-.bar{height:8px;background:#24344d;border-radius:99px}.fill{height:8px;border-radius:99px;background:linear-gradient(90deg,#f5a623,#e5484d)}
-.next{color:#7dd3fc;font-weight:600}.why{color:#8b98a9;font-size:13px}</style>
-<h1>🛰️ Deadline Radar</h1><p class="sub">Jira global page · Apps for Software Teams · Rovo agent: “What will miss this sprint?”</p>
-<div class="hero"><div class="score">51<span style="font-size:24px">/100</span></div>
-<div><b>Ship-confidence</b><p>1 issue will miss unless unblocked/re-planned today.<br>What-if unblock APP-101 + assign APP-102 → <b style="color:#8affb0">63 (+12)</b></p></div></div>
-<div class="card"><b>APP-101 · 96</b> <span class="b critical">CRITICAL</span> Checkout payment timeout on retry
-<div class="bar"><div class="fill" style="width:96%"></div></div><p class="next">→ Unblock APP-88 first</p>
-<p class="why">Overdue 3d · Highest · Blocked by APP-88 · No update 9d · 8 pts · Reopened 1× · No linked decision</p></div>
-<div class="card"><b>APP-102 · 69</b> <span class="b at-risk">AT-RISK</span> Migrate session tokens
-<div class="bar"><div class="fill" style="width:69%"></div></div><p class="next">→ Assign an owner today</p>
-<p class="why">Due in 1d · High · Unassigned · No linked decision · No update 4d</p></div>
-<div class="card"><b>APP-104 · 66</b> <span class="b at-risk">AT-RISK</span> Search relevance tuning
-<div class="bar"><div class="fill" style="width:66%"></div></div><p class="next">→ Unblock APP-90 first</p>
-<p class="why">No update 15d · High · Blocked by APP-90 · Due in 6d · 13 pts</p></div>
-<div class="card"><b>APP-103 · 18</b> <span class="b healthy">HEALTHY</span> Onboarding email copy <p class="next">→ On track — keep cadence</p></div>
-<p class="sub">Every point is traceable to a Jira field. No LLM, no black box. Synthetic demo data.</p></body></html>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Deadline Radar — Jira</title>
+<style>body{font-family:system-ui,-apple-system,sans-serif;background:#0b1220;color:#e6edf3;margin:0;padding:28px}h1{margin:0;font-size:28px}.sub{color:#8b98a9}
+.hero{display:flex;gap:24px;align-items:center;background:#121c2e;border:1px solid #24344d;border-radius:16px;padding:22px;margin:18px 0;flex-wrap:wrap}
+.score{font-size:64px;font-weight:800;color:#f5a623;line-height:1}.card{background:#121c2e;border:1px solid #24344d;border-radius:12px;padding:16px;margin:12px 0}
+.row{display:flex;justify-content:space-between;align-items:center}.b{padding:2px 10px;border-radius:99px;font-size:12px;font-weight:700}
+.critical{background:#5b1a1a;color:#ff8a80}.at-risk{background:#5b451a;color:#ffd180}.watch{background:#1a3a5b;color:#8ac6ff}.healthy{background:#1a4d2e;color:#8affb0}
+.bar{height:8px;background:#24344d;border-radius:99px;margin:10px 0}.fill{height:8px;border-radius:99px;background:linear-gradient(90deg,#f5a623,#e5484d)}
+.next{color:#7dd3fc;font-weight:600;margin:6px 0}.why{color:#8b98a9;font-size:13px;margin:0}.warn{color:#ffd180;font-weight:600}</style></head>
+<body><h1>🛰️ Deadline Radar</h1><p class="sub">Ship-confidence triage for Jira · Rovo agent: “What will miss this sprint?” · <span id="mode">Loading live scores…</span></p>
+<div class="hero"><div class="score"><span id="score">–</span><span style="font-size:24px">/100</span></div>
+<div><b>Ship-confidence</b><p id="headline">Scoring open issues…</p><p id="counts"></p></div></div>
+<div id="overload"></div><div id="queue"></div>
+<p class="sub">Every point traces to a Jira field — due date, blockers, staleness, ownership, priority, estimate, context debt. Deterministic engine, no LLM in the scoring path, read-only.</p>
+<script src="app.js"></script></body></html>
