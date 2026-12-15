@@ -72,3 +72,28 @@ Forge LLM is **not** used, so there is no per-call LLM cost.
 - Linked-doc detection is stubbed in the REST mapper (Confluence remote links next).
 - Custom UI bundle (`static/hello-world/build`) must be built from `demo/` design
   before `forge deploy`; engine + manifest + agent actions are complete.
+
+## Install (judges)
+
+Deadline Radar is deployed to production and installed on our dev site
+(pinmedia-dev.atlassian.net, project APP). To try it on your own Jira Cloud
+site, use the installation link in the Devpost submission's Additional info.
+
+1. Open the installation link and choose your Jira Cloud site.
+2. Approve the read-only scopes (`read:jira-work`, `read:jira-user`).
+   Read-only. No egress. No stored data.
+3. Open **Deadline Radar** from the Jira Apps menu — the panel scores your
+   open issues live and ranks the next-action queue.
+4. Or ask Rovo Chat: **"What will miss this sprint?"** — the Deadline Radar
+   agent answers from the same engine, with exact issue keys.
+
+### Surfaces
+
+| Surface | Module | What it does |
+|---|---|---|
+| Jira global page | `jira:globalPage` | Live ship-confidence, counts, next-action queue |
+| Issue panel | `jira:issuePanel` | Per-issue risk breakdown |
+| Rovo agent | `rovo:agent` | "What will miss this sprint?" in Rovo Chat |
+| Rovo skill | `rovo:skill` | Deadline-triage playbook for agents |
+| MCP tools | `rovo:mcp` | `get-deadline-radar` + `simulate-fixes` as tools |
+| Typed actions | `action` | Deterministic engine, auditable point by point |

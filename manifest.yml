@@ -34,6 +34,22 @@ modules:
       actions:
         - get-deadline-radar
         - simulate-fixes
+      skills:
+        - deadline-triage-skill
+  rovo:mcp:
+    - key: deadline-radar-mcp
+      name: Deadline Radar MCP
+      tools:
+        - get-deadline-radar
+        - simulate-fixes
+  rovo:skill:
+    - key: deadline-triage-skill
+      source:
+        dir: skills/deadline-triage
+      dependencies:
+        tools:
+          - get-deadline-radar
+          - simulate-fixes
   action:
     - key: get-deadline-radar
       function: agent-radar-fn
@@ -73,6 +89,13 @@ permissions:
     - read:jira-work
     - read:jira-user
 app:
+  rovo:
+    tag: radar
+    description: Score Jira deadline risk and name the next action per issue.
+    keywords:
+      - deadline
+      - triage
+      - ship-confidence
   runtime:
     name: nodejs22.x
   id: ari:cloud:ecosystem::app/588356be-7dbc-49aa-8a85-2de584bd4e91
