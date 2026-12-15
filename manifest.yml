@@ -1,4 +1,3 @@
-
 # Deadline Radar — Atlassian Forge app (Jira + Rovo agent)
 # NOTE: app.id is assigned by `forge register` on the developer's own account;
 # replace the placeholder below before `forge deploy`. No secrets in this repo.
@@ -20,7 +19,8 @@ modules:
   rovo:agent:
     - key: deadline-radar-agent
       name: Deadline Radar
-      description: Triages Jira deadline risk and tells the team what to unblock, assign, or re-plan first.
+      description: Triages Jira deadline risk and tells the team what to unblock,
+        assign, or re-plan first.
       prompt: |
         You are Deadline Radar. Call the get-deadline-radar action before answering
         questions about sprint risk, deadlines, or what to do next. Report the
@@ -37,8 +37,10 @@ modules:
   action:
     - key: get-deadline-radar
       function: agent-radar-fn
+      actionType: GET
       name: Get deadline radar
-      description: Returns ship-confidence, risk counts, and top next actions for open Jira issues.
+      description: Returns ship-confidence, risk counts, and top next actions for open
+        Jira issues.
       inputs:
         projectKey:
           title: Project key
@@ -47,8 +49,10 @@ modules:
           description: Optional Jira project key, e.g. APP
     - key: simulate-fixes
       function: simulate-fn
+      actionType: GET
       name: Simulate fixes
-      description: What-if simulation (unblock/assign/extend/link doc) without modifying Jira.
+      description: What-if simulation (unblock/assign/extend/link doc) without
+        modifying Jira.
       inputs:
         projectKey:
           title: Project key
@@ -71,4 +75,4 @@ permissions:
 app:
   runtime:
     name: nodejs22.x
-  id: ari:cloud:ecosystem::app/REPLACE-WITH-FORGE-REGISTER-ID
+  id: ari:cloud:ecosystem::app/588356be-7dbc-49aa-8a85-2de584bd4e91
